@@ -2,17 +2,9 @@
 % !TeX encoding = UTF-8
 % !TeX spellcheck = de_DE
 % !TeX TXS-program:bibliography = txs:///biber
-% =====================================================================
-%  Projektarbeit (Master) – Hauptdatei
-%  Layout übernommen aus der Bachelorarbeit (Knechtel-Vorlage)
-%  Kompilieren: pdflatex -> biber -> pdflatex -> pdflatex
-% =====================================================================
 
 \documentclass[12pt,a4paper]{article}
 
-% ---------------------------------------------------------------------
-%  Angaben zur Arbeit – HIER ANPASSEN
-% ---------------------------------------------------------------------
 \newcommand{\ArbeitTyp}{Projektarbeit}
 \newcommand{\ArbeitTitel}{Theoretische Betrachtung zu Nano-Imprint-Lithographie}
 \newcommand{\ArbeitUntertitel}{New-Era-Tech für großes Zeug bei X-FAB}
@@ -44,65 +36,64 @@
 \newcounter{SeiteVorspann}   % merkt sich die römische Seitenzahl
 
 \begin{document}
-
-% ========== Deckblatt ==========
-\pagenumbering{alph}          % unsichtbar, vermeidet doppelte PDF-Seitenanker
-\input{vorspann/titelseite}
-
-% ========== Vorspann (römische Seitenzahlen) ==========
-\newpage
-\pagenumbering{Roman}
-\ifSperrvermerk
+	
+	% ========== Deckblatt ==========
+	\pagenumbering{alph}          % unsichtbar, vermeidet doppelte PDF-Seitenanker
+	\input{vorspann/titelseite}
+	
+	% ========== Vorspann (römische Seitenzahlen) ==========
+	\newpage
+	\pagenumbering{Roman}
+	\ifSperrvermerk
 	\input{vorspann/sperrvermerk}
 	\newpage
-\fi
-\input{vorspann/selbststaendigkeit}
-\newpage
-\input{vorspann/abkuerzungen}
-\newpage
-\input{vorspann/glossar}
-\newpage
-\input{vorspann/zusammenfassung}
-
-% ========== Inhaltsverzeichnis ==========
-\newpage
-\tableofcontents
-\newpage
-\setcounter{SeiteVorspann}{\value{page}}
-
-% ========== Hauptteil (arabische Seitenzahlen) ==========
-\pagenumbering{arabic}
-
-% Tipp: Mit \includeonly{kapitel/03_methodik} in der Präambel
-% wird nur dieses Kapitel neu gesetzt (schnelleres Kompilieren).
-\include{kapitel/Einleitung}
-\include{kapitel/Grundlagen}
-\include{kapitel/Methodik}
-\include{kapitel/Ergebnisse}
-\include{kapitel/Diskussion}
-\include{kapitel/Ausblick}
-\include{kapitel/Fazit}
-
-% ========== Verzeichnisse (römisch, fortlaufend) ==========
-\clearpage
-\pagenumbering{Roman}
-\setcounter{page}{\value{SeiteVorspann}}
-
-\phantomsection
-\addcontentsline{toc}{section}{Abbildungsverzeichnis}
-\listoffigures
-\newpage
-
-\phantomsection
-\addcontentsline{toc}{section}{Tabellenverzeichnis}
-\listoftables
-\newpage
-
-% ========== Literaturverzeichnis ==========
-\printbibliography[heading=bibintoc]
-\newpage
-
-% ========== Anhang (Seitenzahlen A, B, C ...) ==========
-\input{anhang/anhang}
-
+	\fi
+	\input{vorspann/selbststaendigkeit}
+	\newpage
+	\input{vorspann/abkuerzungen}
+	\newpage
+	\input{vorspann/glossar}
+	\newpage
+	\input{vorspann/zusammenfassung}
+	
+	% ========== Inhaltsverzeichnis ==========
+	\newpage
+	\tableofcontents
+	\newpage
+	\setcounter{SeiteVorspann}{\value{page}}
+	
+	% ========== Hauptteil (arabische Seitenzahlen) ==========
+	\pagenumbering{arabic}
+	
+	% Tipp: Mit \includeonly{kapitel/UVNIL} in der Präambel
+	% wird nur dieses Kapitel neu gesetzt (schnelleres Kompilieren).
+	\include{kapitel/Einleitung}
+	\include{kapitel/Grundlagen}
+	\include{kapitel/UVNIL}
+	\include{kapitel/Anwendung}
+	\include{kapitel/Prozessparameter}
+	\include{kapitel/Fazit}
+	
+	% ========== Verzeichnisse (römisch, fortlaufend) ==========
+	\clearpage
+	\pagenumbering{Roman}
+	\setcounter{page}{\value{SeiteVorspann}}
+	
+	\phantomsection
+	\addcontentsline{toc}{section}{Abbildungsverzeichnis}
+	\listoffigures
+	\newpage
+	
+	\phantomsection
+	\addcontentsline{toc}{section}{Tabellenverzeichnis}
+	\listoftables
+	\newpage
+	
+	% ========== Literaturverzeichnis ==========
+	\printbibliography[heading=bibintoc]
+	\newpage
+	
+	% ========== Anhang (Seitenzahlen A, B, C ...) ==========
+	\input{anhang/anhang}
+	
 \end{document}
